@@ -1,0 +1,254 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f2f2f7;
+  --card: #ffffff;
+  --card-2: #f7f7fa;
+  --fill: rgba(118, 118, 128, 0.12);
+  --fill-strong: rgba(118, 118, 128, 0.2);
+  --text: #1c1c1e;
+  --muted: #6c6c70;
+  --faint: #8e8e93;
+  --sep: rgba(60, 60, 67, 0.16);
+  --accent: #0068d6;
+  --accent-soft: rgba(0, 104, 214, 0.1);
+  --danger: #d70015;
+  --warn-bg: #fff4d6;
+  --warn-text: #7a4b00;
+  --ok: #1f8a3e;
+  --work-bg: #d4f3dd;
+  --work-text: #135c2a;
+  --awake-bg: #fcefc7;
+  --awake-text: #6e4a06;
+  --sleep-bg: #e7e7ec;
+  --sleep-text: #5f5f66;
+  --now: #e5484d;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03);
+}
+
+.dark {
+  --bg: #000000;
+  --card: #1c1c1e;
+  --card-2: #242426;
+  --fill: rgba(118, 118, 128, 0.24);
+  --fill-strong: rgba(118, 118, 128, 0.36);
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --faint: #8e8e93;
+  --sep: rgba(84, 84, 88, 0.6);
+  --accent: #3b9eff;
+  --accent-soft: rgba(59, 158, 255, 0.16);
+  --danger: #ff6961;
+  --warn-bg: #3a2e10;
+  --warn-text: #ffd479;
+  --ok: #4cd77a;
+  --work-bg: #163f24;
+  --work-text: #a6f0bd;
+  --awake-bg: #41340f;
+  --awake-text: #fbe29a;
+  --sleep-bg: #232326;
+  --sleep-text: #8e8e93;
+  --now: #ff6b6f;
+  --shadow: none;
+}
+
+/* Follow the system theme before JavaScript has applied an explicit choice */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg: #000000;
+    --card: #1c1c1e;
+    --card-2: #242426;
+    --fill: rgba(118, 118, 128, 0.24);
+    --fill-strong: rgba(118, 118, 128, 0.36);
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --faint: #8e8e93;
+    --sep: rgba(84, 84, 88, 0.6);
+    --accent: #3b9eff;
+    --accent-soft: rgba(59, 158, 255, 0.16);
+    --danger: #ff6961;
+    --warn-bg: #3a2e10;
+    --warn-text: #ffd479;
+    --ok: #4cd77a;
+    --work-bg: #163f24;
+    --work-text: #a6f0bd;
+    --awake-bg: #41340f;
+    --awake-text: #fbe29a;
+    --sleep-bg: #232326;
+    --sleep-text: #8e8e93;
+    --now: #ff6b6f;
+    --shadow: none;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-fill: var(--fill);
+  --color-fill-strong: var(--fill-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-sep: var(--sep);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-text: var(--warn-text);
+  --color-ok: var(--ok);
+  --color-work: var(--work-bg);
+  --color-work-text: var(--work-text);
+  --color-awake: var(--awake-bg);
+  --color-awake-text: var(--awake-text);
+  --color-sleep: var(--sleep-bg);
+  --color-sleep-text: var(--sleep-text);
+  --color-now: var(--now);
+  --font-sans:
+    'Twemoji Country Flags', system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+  --shadow-card: var(--shadow);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+button,
+[role='button'] {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pl-safe {
+  padding-left: env(safe-area-inset-left);
+}
+.pr-safe {
+  padding-right: env(safe-area-inset-right);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Native dialog used for sheets */
+dialog.sheet {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  color: inherit;
+  overflow: hidden;
+}
+dialog.sheet::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+dialog.sheet[open] .sheet-panel {
+  animation: sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fade-in 180ms ease-out;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Native inputs */
+input[type='time']::-webkit-calendar-picker-indicator,
+input[type='date']::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  margin-inline-start: 3px;
+  padding: 0;
+}
+.dark input[type='time']::-webkit-calendar-picker-indicator,
+.dark input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+/* Horizontal timeline scroller: contain gestures so the page never scrolls sideways */
+.timeline-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
