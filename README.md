@@ -10,6 +10,13 @@ and Linux, and it keeps working in airplane mode.
   manual "I'm here" travel location. Each row shows the country flag, date,
   weekday, UTC offset, how far it is from you, and whether it is yesterday, today
   or tomorrow there. Clocks update in real time.
+- **Find Meeting Time.** A button on the World Clock rates every possible
+  start time over the next seven days for the cities in the current group:
+  green works for everyone, yellow is early or late for someone, and red means
+  someone would be asleep. It shows a colour bar for the group and one per city,
+  picks the three best times, and explains each city's hours for the time you
+  tap. From there you can copy the time, share it, add it to a calendar or
+  open it in the converter.
 - **Search.** Covers about 10,000 cities, every capital, about 3,500 airport codes (`KTM`,
   `LHR`), countries ("Japan", "USA"), IANA zone names (`Asia/Kolkata`),
   abbreviations (`PST`, `CET`, `IST`) and UTC offsets (`+5:45`, `UTC-3:30`).
@@ -47,6 +54,7 @@ src/
   lib/          framework-free logic (fully unit-tested)
     tz.ts         time zone engine: offsets, wall↔UTC, DST gaps/overlaps, transitions
     planner.ts    meeting scheduling and ranking algorithm
+    meeting.ts    green / yellow / red day ratings for Find Meeting Time
     search.ts     offline city / airport / zone search
     ics.ts        RFC 5545 calendar files + Google Calendar links
     share.ts      share-link encoding and plain-text output
@@ -119,6 +127,10 @@ The suites cover:
   UTC+14 against UTC−12, two calendar days apart), Samoa's skipped 30 December 2011,
   Lord Howe's 30-minute DST, leap years, historical rule changes (the 2007 US
   rules, Nepal's 1986 change), and hour-by-hour round trips through a DST-change day.
+- **Find Meeting Time (`tests/meeting.test.ts`).** Green/yellow/red ratings
+  for known cases, agreement with the planner's ranking, 23- and 25-hour DST
+  days, ignoring times that have already passed, and groups with no shared
+  working hours.
 - **Meeting planner (`tests/planner.test.ts`).** Perfect overlaps, the
   Malawi/New York/San Francisco/London/Taipei compromise case, fairness,
   weekend exclusion, per-weekday hours, meetings across the date line, and DST

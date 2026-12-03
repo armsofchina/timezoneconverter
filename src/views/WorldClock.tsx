@@ -1,7 +1,8 @@
-import { GripVertical, Home, LocateFixed, MinusCircle, Pencil, Plus, Star, Sun, Moon } from 'lucide-react';
+import { CalendarClock, ChevronRight, GripVertical, Home, LocateFixed, MinusCircle, Pencil, Plus, Star, Sun, Moon } from 'lucide-react';
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { CityPicker, type PickResult } from '../components/CityPicker';
 import { GroupBar } from '../components/GroupBar';
+import { MeetingFinder } from '../components/MeetingFinder';
 import { PageHeader } from '../components/PageHeader';
 import { PlaceSheet } from '../components/PlaceSheet';
 import { Badge, Button, Card, EmptyState, Flag, IconButton, cx } from '../components/ui';
@@ -17,7 +18,7 @@ import {
   zoneLabel,
 } from '../lib/format';
 import { classify } from '../lib/hours';
-import { HERE_KEY } from '../lib/rows';
+import { HERE_KEY, activeRows } from '../lib/rows';
 import { daysBetween, isDst, nextTransition, toZoned } from '../lib/tz';
 import type { Row } from '../lib/types';
 import { useActiveGroup, useCityDb, useHere, useNow, useRows } from '../state/hooks';
@@ -45,12 +46,14 @@ export function WorldClockView() {
   const [adding, setAdding] = useState(false);
   const [choosingLocation, setChoosingLocation] = useState<'here' | 'home' | null>(null);
   const [selectedRow, setSelectedRow] = useState<Row | null>(null);
+  const [finding, setFinding] = useState(false);
 
   const hereZ = toZoned(here.tz, now);
   const t = timeParts(hereZ, settings.hour12, showSeconds);
   const next = nextTransition(here.tz, now, 60);
   const listRows = rows.filter((r) => r.key !== HERE_KEY);
   const homeZ = settings.home ? toZoned(settings.home.tz, now) : null;
+  const meetingRows = activeRows(rows);
 
   const onPick = (r: PickResult) => {
     if (r.type === 'city') {
@@ -144,6 +147,30 @@ export function WorldClockView() {
 
       <GroupBar className="mb-2" />
 
+      {listRows.length > 0 && !editing && (
+        <button
+          type="button"
+          onClick={() => setFinding(true)}
+          className="mb-3 flex min-h-14 w-full items-center gap-3 rounded-2xl bg-card px-3 py-2.5 text-left shadow-card transition active:scale-[0.99]"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+            <CalendarClock size={20} aria-hidden />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[16px] font-semibold leading-tight">Find Meeting Time</span>
+            <span className="block truncate text-[13px] text-muted">
+              Best times for {meetingRows.length} {meetingRows.length === 1 ? 'place' : 'places'} in {group.name}
+            </span>
+          </span>
+          <span className="flex shrink-0 gap-1" aria-hidden>
+            <span className="h-2.5 w-2.5 rounded-full bg-good" />
+            <span className="h-2.5 w-2.5 rounded-full bg-fair" />
+            <span className="h-2.5 w-2.5 rounded-full bg-bad" />
+          </span>
+          <ChevronRight size={18} className="shrink-0 text-faint" aria-hidden />
+        </button>
+      )}
+
       {listRows.length === 0 ? (
         <Card>
           <EmptyState icon={<Star size={36} />} title={`No cities in “${group.name}”`}>
@@ -223,6 +250,14 @@ export function WorldClockView() {
         }
       />
       <PlaceSheet row={selectedRow ? (rows.find((r) => r.key === selectedRow.key) ?? null) : null} groupId={group.id} onClose={() => setSelectedRow(null)} />
+      <MeetingFinder
+        open={finding}
+        onClose={() => setFinding(false)}
+        rows={meetingRows}
+        refTz={here.tz}
+        refName={here.name}
+        groupName={group.name}
+      />
     </div>
   );
 }

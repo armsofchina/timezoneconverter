@@ -151,6 +151,63 @@ test('groups: create, switch, and restore the last active group', async ({ page 
   await expect(page.getByTestId('clock-row').filter({ hasText: 'Taipei' })).toBeVisible();
 });
 
+test('world clock: Find Meeting Time colours the day and suggests times', async ({ page }) => {
+  await open(page);
+  await page.getByRole('button', { name: /Find Meeting Time/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Find Meeting Time' });
+  await expect(dialog).toBeVisible();
+
+  // Seven days, each marked with the best colour available that day.
+  const days = dialog.getByTestId('meeting-days').getByRole('radio');
+  await expect(days).toHaveCount(7);
+  await expect(days.first()).toHaveAttribute('aria-checked', 'true');
+  // Blantyre, London, New York and San Francisco never share working hours,
+  // but everyone is awake in the late afternoon in Blantyre: yellow, not green.
+  await expect(days.first()).toHaveAttribute('data-fit', 'fair');
+  await expect(dialog.getByTestId('meeting-bar').locator('[data-fit="fair"]').first()).toBeAttached();
+  await expect(dialog.getByTestId('meeting-bar').locator('[data-fit="bad"]').first()).toBeAttached();
+  await expect(dialog.getByTestId('meeting-now')).toBeAttached();
+
+  // The best suggestion is selected and explained per city.
+  const best = dialog.getByTestId('best-times').getByRole('button').first();
+  await expect(best).toHaveAttribute('aria-pressed', 'true');
+  await expect(best).toHaveAttribute('data-fit', 'fair');
+  const detail = dialog.getByTestId('meeting-detail');
+  await expect(detail).toHaveAttribute('data-fit', 'fair');
+  await expect(detail.locator('li')).toHaveCount(4);
+  await expect(detail).toContainText(/early|late/);
+
+  // Pick midnight with the keyboard: London is asleep, so it turns red.
+  await dialog.getByRole('slider', { name: 'Meeting start time' }).focus();
+  await page.keyboard.press('Home');
+  await expect(detail).toHaveAttribute('data-fit', 'bad');
+  await expect(detail).toContainText('12:00 AM – 1:00 AM');
+  await expect(detail).toContainText(/asleep/);
+  await expect(best).toHaveAttribute('aria-pressed', 'false');
+
+  // Another day and duration.
+  await days.nth(2).click();
+  await dialog.getByRole('radio', { name: '30m' }).click();
+  await expect(dialog.getByTestId('best-times').getByRole('button').first()).toHaveAttribute('aria-pressed', 'true');
+  await expect(detail).toContainText(/Sat, Dec 5/);
+
+  // The dialog never scrolls sideways on a phone.
+  const overflow = await dialog.evaluate((d) => {
+    const scroller = d.querySelector('.overflow-y-auto')!;
+    return scroller.scrollWidth - scroller.clientWidth;
+  });
+  expect(overflow).toBeLessThanOrEqual(0);
+
+  // Open the chosen time in the converter.
+  await days.first().click();
+  const bestTime = (await dialog.getByTestId('best-times').getByRole('button').first().innerText()).split('\n').pop()!.trim();
+  await dialog.getByRole('button', { name: 'Open in converter' }).click();
+  await expect(page.getByRole('heading', { name: 'Converter' })).toBeVisible();
+  const [, h, m, ampm] = /(\d+):(\d+) (AM|PM)/.exec(bestTime)!;
+  const hour24 = (Number(h) % 12) + (ampm === 'PM' ? 12 : 0);
+  await expect(page.getByLabel('Time in Blantyre')).toHaveValue(`${String(hour24).padStart(2, '0')}:${m}`);
+});
+
 test('favorites and reordering', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: 'Edit', exact: true }).click();

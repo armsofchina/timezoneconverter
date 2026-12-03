@@ -25,6 +25,15 @@
   --sleep-bg: #e7e7ec;
   --sleep-text: #5f5f66;
   --now: #e5484d;
+  --good: #34c759;
+  --good-soft: #dff6e5;
+  --good-text: #12612a;
+  --fair: #ffcc00;
+  --fair-soft: #fff3cc;
+  --fair-text: #6f4a00;
+  --bad: #ff3b30;
+  --bad-soft: #ffe2df;
+  --bad-text: #a3170d;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03);
 }
 
@@ -51,6 +60,15 @@
   --sleep-bg: #232326;
   --sleep-text: #8e8e93;
   --now: #ff6b6f;
+  --good: #30d158;
+  --good-soft: #15361f;
+  --good-text: #9ff0b8;
+  --fair: #ffd60a;
+  --fair-soft: #3b300c;
+  --fair-text: #ffe08a;
+  --bad: #ff453a;
+  --bad-soft: #3d1613;
+  --bad-text: #ffb1aa;
   --shadow: none;
 }
 
@@ -79,6 +97,15 @@
     --sleep-bg: #232326;
     --sleep-text: #8e8e93;
     --now: #ff6b6f;
+    --good: #30d158;
+    --good-soft: #15361f;
+    --good-text: #9ff0b8;
+    --fair: #ffd60a;
+    --fair-soft: #3b300c;
+    --fair-text: #ffe08a;
+    --bad: #ff453a;
+    --bad-soft: #3d1613;
+    --bad-text: #ffb1aa;
     --shadow: none;
   }
 }
@@ -106,6 +133,15 @@
   --color-sleep: var(--sleep-bg);
   --color-sleep-text: var(--sleep-text);
   --color-now: var(--now);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-good-text: var(--good-text);
+  --color-fair: var(--fair);
+  --color-fair-soft: var(--fair-soft);
+  --color-fair-text: var(--fair-text);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-bad-text: var(--bad-text);
   --font-sans:
     'Twemoji Country Flags', system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
@@ -232,6 +268,11 @@ input[type='date']::-webkit-calendar-picker-indicator {
 .dark input[type='time']::-webkit-calendar-picker-indicator,
 .dark input[type='date']::-webkit-calendar-picker-indicator {
   filter: invert(1);
+}
+
+/* "Someone would be asleep" segments are striped so they stand out without colour vision */
+.fit-stripes {
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0 2px, transparent 2px 6px);
 }
 
 /* Horizontal timeline scroller: contain gestures so the page never scrolls sideways */
